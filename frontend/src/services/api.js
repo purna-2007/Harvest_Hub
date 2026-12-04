@@ -1,6 +1,6 @@
 // HarvestHub API Client - connects React Frontend to Flask ML Backend
 
-const BASE_URL = 'https://harvesthub-backend-vbrh.onrender.com';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '' : 'https://harvesthub-backend-vbrh.onrender.com');
 const sessionFetch = (url, options = {}) => fetch(url, { ...options, credentials: 'include' });
 
 export const api = {
